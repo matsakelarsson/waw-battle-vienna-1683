@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { kx, ky } from './dem.mjs';
 
 const dl = (f) => fileURLToPath(new URL(`downloads/${f}`, import.meta.url));
-const BOX = { w: 16.255, e: 16.41, s: 48.19, n: 48.31 };
+const BOX = { w: 16.10, e: 16.57, s: 48.14, n: 48.35 };   // the ground's frame (geometry.mjs) and a margin
 const inBox = ([lon, lat]) => lon >= BOX.w && lon <= BOX.e && lat >= BOX.s && lat <= BOX.n;
 const osm = (f) => (existsSync(dl(f)) ? JSON.parse(readFileSync(dl(f), 'utf8')).elements : (console.error(`missing downloads/${f}`), []));
 const r5 = (p) => [+p[0].toFixed(5), +p[1].toFixed(5)];
@@ -49,7 +49,7 @@ for (const e of osm('osm-named.json')) {
 
 // The streams of the Wienerwald's eastern slope, today's line (many run in culverts now).
 const STREAMS = new Set(['Schreiberbach', 'Krottenbach', 'Krottenbach (alter Verlauf)', 'Alsbach', 'Alsbach (alter Verlauf)', 'Dornbach',
-  'Währinger Bach', 'Nesselbach', 'Erbsenbach', 'Halterbach', 'Wien', 'Weidlingbach', 'Kierlingbach', 'Donaukanal', 'Donau']);
+  'Währinger Bach', 'Nesselbach', 'Erbsenbach', 'Halterbach', 'Wien', 'Weidlingbach', 'Kierlingbach', 'Donaukanal', 'Donau', 'Mauerbach', 'Liesing', 'Liesingbach']);
 for (const e of osm('osm-water.json')) {
   const t = e.tags ?? {};
   if (e.type !== 'way' || !e.geometry || !STREAMS.has(t.name) || !t.waterway) continue;
@@ -69,6 +69,10 @@ const ROADS = new Map(Object.entries({
   'Nußdorfer Straße': 'Vienna to Nussdorf', 'Ottakringer Straße': 'to Ottakring', 'Dornbacher Straße': 'Dornbach to Neuwaldegg',
   'Neustift am Walde': 'through Neustift', 'Salmannsdorfer Straße': 'to Salmannsdorf', 'Agnesgasse': 'Sievering up to the Agnesbründl',
   'Hohlweggasse': 'a sunken lane by name', 'Wildgrubensteig': 'the Wildgrube below the Kahlenberg', 'Forstweg Wildgrube': 'the Wildgrube below the Kahlenberg',
+  // Beyond the view, in the ground's frame: the high roads out of the city, and the main streets of villages.
+  'Linzer Straße': 'the road west to Linz, from the early Middle Ages (Wien Geschichte Wiki)', 'Triester Straße': 'the road south to Wiener Neustadt, Roman and medieval (de.wikipedia)',
+  'Simmeringer Hauptstraße': 'the road south-east through Simmering to Schwechat (Wien Geschichte Wiki)', 'Meidlinger Hauptstraße': "Meidling's village street",
+  'Hietzinger Hauptstraße': 'Hietzing to St. Veit',
 }));
 for (const e of osm('osm-roads.json')) {
   const t = e.tags ?? {};

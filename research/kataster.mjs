@@ -20,7 +20,7 @@ import { kx, ky, height } from './dem.mjs';
 const dl = (f) => fileURLToPath(new URL(`downloads/${f}`, import.meta.url));
 // The view proposed in notes/topography.md, section 1, and a margin.
 export const VIEW = { w: 16.2694, e: 16.3966, s: 48.1985, n: 48.2975 };
-const BOX = { w: 16.255, e: 16.41, s: 48.19, n: 48.31 };
+const BOX = { w: 16.10, e: 16.57, s: 48.14, n: 48.35 };   // the ground's frame (geometry.mjs) and a margin
 const CELL = 10, MIN_HA = { vineyard: 0.5, woods: 1, fields: 2, meadow: 1, pasture: 1, gardens: 0.5, built: 0.5, water: 0.2, marsh: 0.2, heath: 0.5 };
 export const KIND = {
   Wein: 'vineyard', Laubwald: 'woods', Mischwald: 'woods', Nadelwald: 'woods',

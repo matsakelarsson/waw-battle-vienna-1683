@@ -54,22 +54,26 @@ What each source says, step by step and marked attested or modern, is in
 
 ## The ground
 
-The ground is the battle's, not today's.
+The ground is the battle's, not today's. It is drawn about 32 km by 21 km round
+the field, from Purkersdorf to Aspern and from Klosterneuburg to Inzersdorf,
+so that the whole battlefield has its setting even on a wide screen.
 
 **Relief.** The relief comes from BEV's 5 m terrain model of Austria
 (Höhendaten © BEV, CC BY 4.0), with Copernicus GLO-30 outside it (© DLR e.V.
 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under
 COPERNICUS by the European Union and ESA). It is smoothed over 30 m. The
-motorways, railways, embankments, quarries and landfills (705 works) are
+motorways, railways, embankments, quarries and landfills (1898 works) are
 left out and filled in from the ground round them. Contours are every 20 m.
 
 **Fields, woods and villages.** These are read from the Kataster of 1829, the
 first full survey. That is 146 years after the battle, but the vineyards,
 fields and villages of the hills had changed little; the woods above the
 vineyards, where the Kataster has no parcels, are filled in. The burnt
-suburbs and villages carry a note.
+suburbs and villages carry a note. The villages beyond the field are the
+ones named before 1683; those founded after it (Fünfhaus, Neulerchenfeld,
+Floridsdorf and others) are left out.
 
-**Estimates.** Four things are drawn by estimate, and each says so on the map:
+**Estimates.** These are drawn by estimate, and each says so on the map:
 
 - the Ottoman camp, from the sources' description, since no map of 1683
   draws the tents;
@@ -77,7 +81,8 @@ suburbs and villages carry a note.
   after Suttinger;
 - the Türkenschanze earthwork;
 - the Danube, drawn as it was in 1829, since no survey of the river in 1683
-  exists.
+  exists; above the city, where Vienna's survey stops, today's river;
+- Klosterneuburg, outside that survey, drawn from today's old town.
 
 How each was made: `research/README.md`.
 

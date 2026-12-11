@@ -16,6 +16,7 @@ terrain:
     base_smoothing_m: 30      # the bare-earth model is already free of trees and houses; this only softens terraces and road cuts
     exaggeration: 1.5         # 380 m from the river to the Hermannskogel in 5 km: real relief, little needed (topography.md 1)
     contour_interval_m: 20    # 157-543 m: about 19 levels
+    margin: [1.21, 0.45]      # the relief reaches as far as the ground (geometry.mjs, about 32 × 21 km)
     elevation:
       grid: research/downloads/topo-bev-dtm-5m
       source: "Höhendaten: © BEV, CC BY 4.0 (the 5 m terrain model of Austria, research/dem.mjs)"
@@ -245,7 +246,7 @@ people:
       - { t: "1683-09-12T18:25", kind: leaves, text: "Off the field; he became beylerbey of Buda after Ibrahim (Cantemir)." }
   - id: murad-giray
     name: Murad Giray
-    role: "Khan of the Crimea, with the Tatars on the far left. Sobieski has the khan reproach the weeping vizier (letter IX)."
+    role: "Khan of the Crimea, with the Tatars on the far left, on the heights before the Polish right. They came down into the valley under the Polish guns about one and went back up; for the rest of the day they stood off (Jakub Sobieski's diary; Malden). He had opposed the siege (en.wikipedia). Sobieski has the khan reproach the weeping vizier (letter IX)."
     side: ot
     track:
       - { t: "1683-09-12T03:00", with: tatars }
@@ -367,7 +368,7 @@ notes:
   - "The main sources are the letters Sobieski wrote to the queen at 3 a.m. on the 12th and on the night of the 13th; the Saxon corps' relation of 1683; Dalerac, the queen's secretary, with the Polish army; the English prints of 1683 translated from Vienna's; and the city syndic Vaelckeren's diary. The hour-by-hour sequence is the Austrian staff history Das Kriegsjahr 1683 (1883) and Camesina (1865), both compiled from the reports. The Ottoman chroniclers (Silahdar) could not be read; the Ottoman side is known here through Hammer, Cantemir and Kriegsjahr."
   - "Time. The map keeps Vienna local mean time, which is the sources' sun time within four minutes. No account of 1683 gives more than a handful of times, and they disagree by an hour or more, mostly because they time different things: the first skirmish (before dawn), the general advance (after sunrise), the whole line engaged (ten or eleven). The great charge is put at 17:30, between Kriegsjahr (after five) and the Polish and English Wikipedias (six)."
   - "Names. The hills over the Danube swapped names after the battle: the sources' Kahlenberg is today's Leopoldsberg, and their Camaldolese convent stands on today's Kahlenberg, then the Josephsberg. The map labels both."
-  - "Ground. The vineyards, woods, meadows and fields are the Franziszeischer Kataster of 1829, the first parcel survey, read back to 1683; the woods of the high ridges it did not survey are filled in. The suburbs built after 1683 are left out, and the camp and the glacis are drawn instead from the sources, as is the Danube of 1829, whose arms had moved since 1683. The relief is the Austrian 5 m terrain model (BEV), with railway, motorway and quarry works filled in. The camp's outline, the trenches and the Türkenschanze are estimates, marked so."
+  - "Ground. The ground is drawn about 32 km by 21 km round the field, so the whole battlefield has its setting. The vineyards, woods, meadows and fields are the Franziszeischer Kataster of 1829, the first parcel survey, read back to 1683; the woods of the high ridges it did not survey are filled in. Beyond Vienna's boundary the survey stops: there the woods are filled in from the heights, Klosterneuburg is drawn from today's old town and the Danube above the city from today's river. The suburbs built after 1683 are left out, and the camp and the glacis are drawn instead from the sources, as is the Danube of 1829, whose arms had moved since 1683. The relief is the Austrian 5 m terrain model (BEV), with railway, motorway and quarry works filled in. The camp's outline, the trenches and the Türkenschanze are estimates, marked so."
   - "Units. The relief army is drawn in 40 blocks, the garrison in 3 and the Ottoman army in 12, after the order of battle in Kriegsjahr and the Saxon relation; many positions between the moments the sources describe are sketches, marked so in the units' notes. Lubomirski's corps stood on the left with Lorraine, not with the Poles. Ottoman strengths are the most uncertain: from 30,000 to 107,000 against the relief by source; the map takes about 60,000, with 20,000 in the trenches."
   - "Not told here, for want of a source of the time: 'Venimus, vidimus, Deus vicit' (said to be from the king's letter to the Pope), and Kolschitzky and the first coffee house; his petitions of 1684 do not mention coffee. The standard sent to Rome was the vizier's; whether it was the Prophet's banner is doubtful."
 

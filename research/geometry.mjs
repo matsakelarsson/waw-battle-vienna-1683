@@ -9,14 +9,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { contours } from 'd3-contour';
-import YAML from 'yaml';
 import { kx, ky } from './dem.mjs';
 
 const here = (f) => fileURLToPath(new URL(f, import.meta.url));
-const { view } = YAML.parse(readFileSync(here('battle.in.yaml'), 'utf8').split('\n').find((l) => l.startsWith('view:')));
-const [lon0, lat0] = view.center;
-const W = lon0 - (view.size_km[0] * 500) / kx, E = lon0 + (view.size_km[0] * 500) / kx;
-const S = lat0 - (view.size_km[1] * 500) / ky, N = lat0 + (view.size_km[1] * 500) / ky;
+// The ground's frame: wider than the view (9.4 × 11 km), about 32 × 21 km, so
+// that the battlefield as framed on a wide screen (about 30 km across on a
+// screen 1920 px wide) has its ground. The downloads cover it (fetch.d/topography.sh); the BEV extract
+// stops at 16.44 E, the edge of its tile, and GLO-30 serves east of that.
+const FRAME = { w: 16.12, e: 16.55, s: 48.15, n: 48.34 };
+const W = FRAME.w, E = FRAME.e, S = FRAME.s, N = FRAME.n;
 const kat = JSON.parse(readFileSync(here('notes/kataster-1829.geojson'), 'utf8')).features;
 const osm = JSON.parse(readFileSync(here('notes/osm-features.geojson'), 'utf8')).features;
 const layer = (l) => osm.filter((f) => f.properties.layer === l);
@@ -26,7 +27,7 @@ const flat = (pts) => `[${pts.map((p) => `[${r5(p).join(', ')}]`).join(', ')}]`;
 const many = (list) => `[${list.join(', ')}]`;
 const inFrame = ([x, y], m = 0) => x > W - m && x < E + m && y > S - m && y < N + m;
 
-// ---- A 10 m grid over the view, for the areas worked out from others.
+// ---- A 10 m grid over the frame, for the areas worked out from others.
 const CELL = 10, NX = Math.round(((E - W) * kx) / CELL), NY = Math.round(((N - S) * ky) / CELL);
 const gx = (lon) => ((lon - W) / (E - W)) * NX, gy = (lat) => ((N - lat) / (N - S)) * NY;
 const back = ([x, y]) => [W + (x / NX) * (E - W), N - (y / NY) * (N - S)];
@@ -116,9 +117,13 @@ const danube = layer('historic-water').filter((f) => f.properties.name === 'Dona
 const water = grid();
 for (const poly of danube) fill(water, poly);
 // The camp's outline is a reading of the sources, not a survey: behind the Ottoman front
-// Heiligenstadt–Währing–Hernals–Ottakring, from the Danube arm round the city's west and south.
+// Heiligenstadt–Währing–Hernals–Ottakring, from the Danube arm round the city's west and south,
+// a half circle whose ends met the Danube at Nussdorf and Erdberg: over Schönbrunn, Gumpendorf,
+// Hernals and Hütteldorf, on the Wienerberg by the Spinnerin am Kreuz, on the Laaer Berg, and in
+// smaller groups at Simmering, St. Marx and behind Erdberg (Kriegsjahr p. 152).
 const CAMP = [[16.3655, 48.2395], [16.3500, 48.2390], [16.3420, 48.2340], [16.3360, 48.2285], [16.3260, 48.2228], [16.3180, 48.2178], [16.3080, 48.2100],
-  [16.3000, 48.2030], [16.2950, 48.1940], [16.3900, 48.1940], [16.3900, 48.2050], [16.3840, 48.2120], [16.3745, 48.2190], [16.3685, 48.2265], [16.3660, 48.2330]];
+  [16.3000, 48.2030], [16.2880, 48.1990], [16.2850, 48.1900], [16.2950, 48.1800], [16.3150, 48.1720], [16.3400, 48.1660], [16.3600, 48.1620],
+  [16.3850, 48.1600], [16.4100, 48.1650], [16.4250, 48.1780], [16.4200, 48.1920], [16.4120, 48.2040], [16.3900, 48.2100], [16.3840, 48.2120], [16.3745, 48.2190], [16.3685, 48.2265], [16.3660, 48.2330]];
 const camp = grid();
 fill(camp, [CAMP]);
 for (let c = 0; c < camp.length; c++) if (city[c] || glacis[c] || water[c]) camp[c] = 0;
@@ -176,6 +181,23 @@ const clipRing = (ring, [x0, y0, x1, y1]) => {
 const BOX = [W - 0.01, S - 0.01, E + 0.01, N + 0.01];
 const dRings = danube.flat().map((r) => clipRing(simplify(r, 4), BOX)).filter((r) => r.length >= 4 && ringArea(r) > 200);
 features.push(`    - { kind: water, name: Danube, aliases: ["the Danube", "Danube arm", "the Danube arm"], polygons: ${poly(dRings)}, text: "The Danube before its regulation, in many arms among wooded islands. Its western arm, the Wiener Arm (later the Donaukanal), left the river at Nussdorf and ran along the foot of the hills to the city: the left wing's flank all day. The bridges had been burnt in July.", source: "OGD Stadt Wien HISTGEWAESSEROGD (CC BY 4.0), the Danube of 1829 from the Kataster; Hohensinner et al. 2013 (topography.md 3)", estimate: true, why: "No survey of 1683: the river of 1829 is drawn. The Wiener Arm's head at Nussdorf was cut straight in 1700-03 and the main arms have wandered since 1683" }`);
+// Above the city the 1829 river stops at Vienna's boundary (the OGD layer is the city's): there
+// today's river (OSM, its centre line) is drawn 300 m wide where neither the 1829 river nor the
+// Kataster reaches, as an estimate.
+{
+  const up = grid();
+  for (const f of layer('stream')) {
+    if (f.properties.name !== 'Donau') continue;
+    for (const l of f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) for (let k = 1; k < l.length; k++) {
+      const [a, b] = [l[k - 1], l[k]], n = Math.ceil(Math.hypot((b[0] - a[0]) * kx, (b[1] - a[1]) * ky) / 5);
+      for (let t = 0; t <= n; t++) { const i = Math.floor(gx(a[0] + ((b[0] - a[0]) * t) / n)), j = Math.floor(gy(a[1] + ((b[1] - a[1]) * t) / n)); if (i >= 0 && j >= 0 && i < NX && j < NY) up[j * NX + i] = 1; }
+    }
+  }
+  const du = distance(up);
+  for (let c = 0; c < up.length; c++) up[c] = du[c] * CELL <= 150 && !water[c] && !covered[c] ? 1 : 0;
+  const rings = polygons(up, 2, 8).flat();
+  if (rings.length) features.push(`    - { kind: water, name: Danube, named: false, polygons: ${poly(rings)}, text: "The Danube above the city, past Klosterneuburg.", source: "OpenStreetMap, today's course (notes/osm-features.geojson), drawn 300 m wide", estimate: true, why: "Vienna's survey of the 1829 river ends at the city's boundary; beyond it today's regulated river (1870-75) is drawn, where the river of 1683 ran in more arms" }`);
+}
 // Streams (OSM), grouped by name; the Danube and the canal are the water above.
 const streams = new Map();
 for (const f of layer('stream')) { const n = f.properties.name; if (/^Don/.test(n)) continue; if (!streams.has(n)) streams.set(n, []); for (const l of f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) if (l.some((p) => inFrame(p, 0.01))) streams.get(n).push(simplify(l, 3)); }
@@ -201,6 +223,12 @@ const ROADS = {
   'Agnesgasse': ['track', 'Track up from Sievering', 'A sunken lane up through the vineyards to the ridge.'],
   'Wildgrubensteig': ['track', 'Wildgrube', 'The track down the ravine of the Schreiberbach between the Kahlenberg and the Nussberg.'], 'Forstweg Wildgrube': ['track', 'Wildgrube', null],
   'Hohlweggasse': ['track', 'Hohlweg', null],
+  // Beyond the view.
+  'Linzer Straße': ['road', 'Linz road', 'The high road west to Linz, a trade and post road since the early Middle Ages: out of the city through Penzing, Baumgarten and Hütteldorf (Wien Geschichte Wiki, Linzer Straße).'],
+  'Triester Straße': ['road', 'Wiener Neustadt road', 'The high road south over the Wienerberg past the Spinnerin am Kreuz, a route since Roman times (de.wikipedia, Triester Straße).'],
+  'Simmeringer Hauptstraße': ['road', 'Simmering road', 'The road south-east through Simmering and Kaiserebersdorf towards Schwechat and Hungary, along the line of the Roman limes road (Wien Geschichte Wiki, Simmeringer Hauptstraße).'],
+  'Meidlinger Hauptstraße': ['road', 'Meidling road', null],
+  'Hietzinger Hauptstraße': ['road', 'Hietzing road', null],
 };
 const roads = new Map();
 for (const f of layer('old-road')) { const r = ROADS[f.properties.name]; if (!r) continue; const key = r[1]; if (!roads.has(key)) roads.set(key, { kind: r[0], text: null, lines: [] }); const e = roads.get(key); e.text ??= r[2];
@@ -245,8 +273,24 @@ features.push(`    - { kind: moat, name: "City ditch", named: false, aliases: ["
 // The city's blocks and the villages' houses (the Kataster's buildings: the village cores of 1829 are the streets of 1683).
 const VILLAGES = { Kahlenbergerdorf: [16.35505, 48.27471], Nussdorf: [16.36455, 48.25905], Heiligenstadt: [16.35671, 48.2549], Grinzing: [16.34062, 48.2563], Sievering: [16.32105, 48.25208],
   'Neustift am Walde': [16.3019, 48.25099], Salmannsdorf: [16.29162, 48.25468], Pötzleinsdorf: [16.31024, 48.24159], Oberdöbling: [16.34335, 48.24025], Unterdöbling: [16.34862, 48.24779],
-  Gersthof: [16.32374, 48.23414], Weinhaus: [16.33215, 48.22966], Währing: [16.34432, 48.22621], Hernals: [16.33118, 48.21834], Dornbach: [16.29462, 48.2311], Ottakring: [16.30904, 48.21369], Josefsdorf: [16.33616, 48.27506] };
+  Gersthof: [16.32374, 48.23414], Weinhaus: [16.33215, 48.22966], Währing: [16.34432, 48.22621], Hernals: [16.33118, 48.21834], Dornbach: [16.29462, 48.2311], Ottakring: [16.30904, 48.21369], Josefsdorf: [16.33616, 48.27506],
+  // Beyond the view, in the ground's frame: villages first named before 1683 (de.wikipedia; Wien Geschichte Wiki), each at its old
+  // parish church or core. Left out as founded after 1683: Fünfhaus, Sechshaus, Rudolfsheim, Neulerchenfeld, Gaudenzdorf, Floridsdorf, Unter St. Veit.
+  Hütteldorf: [16.25653, 48.2025], Hacking: [16.2584, 48.1955], 'Ober St. Veit': [16.2669, 48.1834], Hietzing: [16.30218, 48.18564], Lainz: [16.28352, 48.17655],
+  Speising: [16.2871, 48.1696], Penzing: [16.30548, 48.18999], Baumgarten: [16.2823, 48.1958], Breitensee: [16.30891, 48.20195], Hadersdorf: [16.2228, 48.2122],
+  Mauer: [16.26918, 48.15076], Atzgersdorf: [16.29447, 48.14744], Inzersdorf: [16.34707, 48.15036], Altmannsdorf: [16.32215, 48.16282], Hetzendorf: [16.3086, 48.1673],
+  Meidling: [16.3301, 48.1813], Simmering: [16.42251, 48.16952], Kaiserebersdorf: [16.4645, 48.1602], Erdberg: [16.39826, 48.2], Jedlesee: [16.38552, 48.2697],
+  Jedlersdorf: [16.40744, 48.27923], Stammersdorf: [16.41106, 48.30296], Leopoldau: [16.4427, 48.2635], Kagran: [16.44239, 48.24944], Hirschstetten: [16.46569, 48.236],
+  Stadlau: [16.4528, 48.2239], Aspern: [16.48301, 48.21804] };
 const BURNT = new Set(['Kahlenbergerdorf', 'Nussdorf', 'Heiligenstadt', 'Grinzing', 'Sievering', 'Oberdöbling', 'Unterdöbling', 'Währing', 'Hernals', 'Weinhaus', 'Gersthof', 'Dornbach', 'Ottakring', 'Pötzleinsdorf']);
+// What the sources say of the villages beyond the view in 1683.
+const RUIN = {
+  Meidling: 'Burnt by the Ottoman horse on 13 July 1683 (Kriegsjahr p. 136).', Breitensee: 'Burnt by the Ottoman horse on 13 July 1683 (Kriegsjahr p. 136).',
+  Hietzing: 'Burnt by the Ottoman horse on 13 July 1683 (Kriegsjahr pp. 136, 204).', Penzing: 'Burnt in 1683 (Kriegsjahr p. 204).',
+  Baumgarten: 'Badly damaged in 1683 (de.wikipedia).', Lainz: 'Burnt and plundered in 1683 (de.wikipedia).', 'Ober St. Veit': 'Laid waste in 1683 (de.wikipedia).',
+  Atzgersdorf: 'Hard hit in 1683 (de.wikipedia).', Inzersdorf: 'Destroyed in 1683 (de.wikipedia).', Kaiserebersdorf: 'The village and its castle destroyed in 1683 (de.wikipedia).',
+  Jedlersdorf: 'Set on fire by the Ottomans in 1683 (de.wikipedia).', Aspern: 'Destroyed in 1683 (de.wikipedia).',
+};
 // The houses: the Kataster's building parcels (downloads/ogd, raw), joined where they touch into blocks.
 const raw = JSON.parse(readFileSync(here('downloads/ogd/franz-kataster-1829.json'), 'utf8')).features;
 const houses = grid();
@@ -263,12 +307,23 @@ for (const p of polygons(joined, 0.03, 3)) {
   if (!best || at(glacis, c) || (at(camp, c) && bd > 300)) continue;   // a village at the camp's front keeps its houses
   if (at(camp, c)) fill(villageInCamp, [ring]);
   vb[best] = (vb[best] || 0) + 1;
-  features.push(`    - { kind: block, settlement: ${q(best)}, polygon: ${flat(ring)}, ${BURNT.has(best) ? 'text: "Burnt by the Ottomans in July 1683: walls and ruins.", ' : ''}source: ${q(KAT)}, estimate: true, why: "The houses of 1829 on the village's old streets" }`);
+  features.push(`    - { kind: block, settlement: ${q(best)}, polygon: ${flat(ring)}, ${BURNT.has(best) ? 'text: "Burnt by the Ottomans in July 1683: walls and ruins.", ' : RUIN[best] ? `text: ${q(RUIN[best])}, ` : ''}source: ${q(KAT)}, estimate: true, why: "The houses of 1829 on the village's old streets" }`);
+}
+// Klosterneuburg, outside Vienna's survey: today's buildings of its old core (OSM), joined into blocks.
+{
+  const kb = JSON.parse(readFileSync(here('downloads/osm-klosterneuburg.json'), 'utf8')).elements;
+  const g = grid();
+  for (const e of kb) if (e.geometry?.length > 3) { const r = e.geometry.map((p) => [p.lon, p.lat]); fill(g, [r]); }
+  const dk = distance(g), j = grid();
+  for (let c = 0; c < j.length; c++) j[c] = dk[c] <= 1 ? 1 : 0;
+  let n = 0;
+  for (const p of polygons(j, 0.03, 3)) { n++; features.push(`    - { kind: block, settlement: Klosterneuburg, polygon: ${flat(p[0])}, text: "The abbey town. With a weak garrison it held out through the siege, covering the flank of the relief army's approach (de.wikipedia, Klosterneuburg).", source: "OpenStreetMap, the buildings of today's old town and abbey (queries/osm-klosterneuburg.overpassql)", estimate: true, why: "Outside Vienna's survey of 1829: today's buildings in the old core stand for the town's" }`); }
+  vb.Klosterneuburg = n;
 }
 // The camp keeps 60 m clear of the villages at its front (Währing, Hernals: walls and ruins, held by the Ottoman foot).
 { const dv = distance(villageInCamp); for (let c = 0; c < camp.length; c++) if (dv[c] * CELL <= 60) camp[c] = 0; }
 // The camp and the glacis, last so they lie over the cover round them.
-for (const p of polygons(camp, 1, 12)) areas.push(`      - { kind: camp, label: "Ottoman camp", aliases: ["the camp", "camp"], polygons: ${poly(p)}, text: "The Ottoman camp: some 25,000 tents in an arc round the city's west and south, over the burnt suburbs and the gardens, with the horse lines and the baggage; the grand vizier's tent on the Schmelz. 'He had neither dug in … nor drawn his camp together' (Sobieski, letter VIII).", source: "Kriegsjahr 1883, pp. 152-153, 245; Sobieski, letter VIII (chronology.md A8; topography.md 7)", estimate: true, why: "No map of 1683 in hand draws the tents; the outline is read from the sources: behind the front Heiligenstadt–Währing–Hernals–Ottakring, from the Danube arm round to the south" }`);
+for (const p of polygons(camp, 1, 12)) areas.push(`      - { kind: camp, label: "Ottoman camp", aliases: ["the camp", "camp"], polygons: ${poly(p)}, text: "The Ottoman camp: some 25,000 tents in an arc round the city's west and south, over the burnt suburbs and the gardens, with the horse lines and the baggage; the grand vizier's tent on the Schmelz. 'He had neither dug in … nor drawn his camp together' (Sobieski, letter VIII).", source: "Kriegsjahr 1883, pp. 152-153, 245; Sobieski, letter VIII (chronology.md A8; topography.md 7)", estimate: true, why: "No map of 1683 in hand draws the tents; the outline is read from the sources: behind the front Heiligenstadt–Währing–Hernals–Ottakring, and round the south over Schönbrunn, the Wienerberg and the Laaer Berg to Simmering and Erdberg, a half circle with its ends on the Danube at Nussdorf and Erdberg (Kriegsjahr p. 152). Smaller camps in the Prater and Tabor meadows are not drawn" }`);
 for (const p of polygons(glacis, 1, 8)) areas.push(`      - { kind: pasture, label: "Glacis", aliases: ["the glacis", "glacis"], polygons: ${poly(p)}, text: "The glacis: the open belt round the walls, cleared of the suburbs' houses by the defenders in July and swept by the guns; after two months of siege, dust, craters and the Ottoman approaches.", source: "Suttinger 1684; Hohensinner 2013, figs. 3-4; de.wikipedia 'Wiener Stadtmauern' (topography.md 7)", estimate: true, why: "Drawn ${GLACIS_M} m wide from the outermost works, as on the period plans" }`);
 
 process.stderr.write(`city blocks ${cityBlocks}; village blocks ${JSON.stringify(vb)}\n`);

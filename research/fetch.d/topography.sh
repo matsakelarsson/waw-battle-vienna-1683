@@ -46,7 +46,7 @@ topo_pdftext() { # topo_pdftext <file.pdf>
 #                     vineyards, woods, meadows, gardens...), bbox of the frame
 #   FLIESSGEWOGD      today's streams, open and in culverts
 WFS="https://data.wien.gv.at/daten/geo?service=WFS&request=GetFeature&version=1.0.0&srsName=EPSG:4326&outputFormat=json"
-BBOX="16.22,48.18,16.43,48.32,EPSG:4326"
+BBOX="16.10,48.14,16.57,48.35,EPSG:4326"
 mkdir -p downloads/ogd
 topo_src ogd/stadtbefestigung.json "$WFS&typeName=ogdwien:STADTBEFESTIGOGD"
 topo_src ogd/hist-gewaesser.json "$WFS&typeName=ogdwien:HISTGEWAESSEROGD"
@@ -105,10 +105,10 @@ if [ ! -s downloads/maps/hohensinner-1632.jpg ] || [ -n "$REFETCH" ]; then
   rm -rf "$tmp"; echo downloads/maps/hohensinner-1632.jpg downloads/maps/hohensinner-1726.jpg
 fi
 
-# OpenStreetMap extracts from Overpass (ODbL), bbox 48.18-48.32 N,
-# 16.22-16.43 E, one per queries/osm-*.overpassql, tried on three servers in
+# OpenStreetMap extracts from Overpass (ODbL), bbox 48.14-48.35 N,
+# 16.10-16.57 E, one per queries/osm-*.overpassql, tried on three servers in
 # turn with backoff.
-for q in named water roads landcover modern; do
+for q in named water roads landcover modern klosterneuburg; do
   head -c 1 "downloads/osm-$q.json" 2>/dev/null | grep -q "{" && [ -z "$REFETCH" ] && continue
   wait=15
   for round in 1 2 3 4 5 6; do

@@ -15,8 +15,11 @@ and similar.
 
 **Proposed view:** west 16.2694, east 16.3966, south 48.1985, north 48.2975;
 **center `[16.333, 48.248]`, 9.4 km wide by 11.0 km high** (portrait).
-`terrain.relief` margin 0.25 (the default) is enough; the BEV extract
-(section 9) covers 16.22–16.43 E, 48.18–48.32 N.
+The ground and relief are drawn wider than the view, over 16.12–16.55 E,
+48.15–48.34 N (`geometry.mjs` FRAME; `terrain.relief.margin` [1.21, 0.45]),
+so that a wide screen showing the whole battlefield has ground to its edges
+(added 2026-12-12). The BEV extract (section 9) covers 16.12–16.44 E,
+48.15–48.34 N: east of 16.44 is the next BEV tile, and GLO-30 serves there.
 
 What it holds, and why:
 

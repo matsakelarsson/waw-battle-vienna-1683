@@ -12,7 +12,7 @@
 //   node research/dem.mjs line lon,lat lon,lat [step_m]      heights along a line
 //   node research/dem.mjs compare lon,lat [...]              GLO-30 minus BEV at each point
 //   node research/dem.mjs fetch-bev                          write the BEV extract
-// fetch-bev reads the window 16.22-16.43 E, 48.18-48.32 N from the federal
+// fetch-bev reads the window 16.12-16.44 E, 48.15-48.34 N from the federal
 // Cloud-Optimised GeoTIFF by HTTP range requests (only the tiles it needs, at
 // the 4 m overview), and samples it bilinearly on a 5 m grid in lon/lat
 // (EPSG:3035 computed here: Snyder's ellipsoidal Lambert azimuthal
@@ -74,7 +74,7 @@ export async function height(lon, lat, model = 'glo') {
 
 async function fetchBev() {
   const url = 'https://data.bev.gv.at/download/ALS/DTM/20240915/ALS_DTM_CRS3035RES50000mN2800000E4750000.tif';
-  const [w, s, e, n] = [16.22, 48.18, 16.43, 48.32], step = 5;
+  const [w, s, e, n] = [16.12, 48.15, 16.44, 48.34], step = 5;   // the ground's frame (geometry.mjs), but east only to the tile's edge (E 4,800,000)
   const tiff = await fromUrl(url, { headers: { 'User-Agent': UA }, allowFullFile: false, blockSize: 1 << 16 });
   const full = await tiff.getImage(0);
   const [x0, , , y1] = full.getBoundingBox(), fullW = full.getWidth();
@@ -90,17 +90,22 @@ async function fetchBev() {
   const px0 = Math.floor((Math.min(...ex) - x0) / res) - 2, px1 = Math.ceil((Math.max(...ex) - x0) / res) + 2;
   const py0 = Math.floor((y1 - Math.max(...ny_)) / res) - 2, py1 = Math.ceil((y1 - Math.min(...ny_)) / res) + 2;
   console.error(`BEV DTM: reading ${px1 - px0} x ${py1 - py0} cells of ${res} m`);
-  // In strips of 256 rows, one after another and retried: the whole window at
+  // In strips of 128 rows, one after another and retried: the whole window at
   // once opens hundreds of range requests together and the server drops them.
+  // A dropped request can also fail outside the strip's promise; it is logged,
+  // and the strip's own failure retries it.
+  const dropped = (err) => console.error(`BEV DTM: a request dropped (${err?.cause?.code ?? err?.message})`);
+  process.on('unhandledRejection', dropped);
   const ww = px1 - px0, win = new Float32Array(ww * (py1 - py0));
-  for (let r = py0; r < py1; r += 256) {
-    const r1 = Math.min(py1, r + 256);
+  for (let r = py0; r < py1; r += 128) {
+    const r1 = Math.min(py1, r + 128);
     for (let tries = 1; ; tries++) {
       try { const [strip] = await img.readRasters({ window: [px0, r, px1, r1] }); win.set(strip, (r - py0) * ww); break; }
       catch (err) { if (tries >= 5) throw err; console.error(`BEV DTM: rows ${r}-${r1} failed (${err.cause?.code ?? err.message}), retry ${tries}`); await new Promise((ok) => setTimeout(ok, 5000 * tries)); }
     }
     console.error(`BEV DTM: ${Math.round((100 * (r1 - py0)) / (py1 - py0))}%`);
   }
+  process.off('unhandledRejection', dropped);
   const nodata = Number(full.getGDALNoData() ?? -9999);
   const nx = Math.round(((e - w) * kx) / step), ny = Math.round(((n - s) * ky) / step), out = new Float32Array(nx * ny);
   for (let j = 0; j < ny; j++) {
