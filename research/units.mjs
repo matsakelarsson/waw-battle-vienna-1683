@@ -554,9 +554,13 @@ U('ott-bosnia-anatolia', 'ot', 'Bosnians and Anatolians', 'Bosnians', 'cavalry',
 ]);
 U('tatars', 'ot', 'Crimean Tatars (Murad Giray)', 'Tatars', 'cavalry', 'division', 15000, 'murad-giray', [
   ['03:00', [16.2860, 48.2105], 320, 1500, 100, 'formed', "The khan's Tatars on the far left, Breitensee and Hütteldorf (forces.md 7.5, two bodies merged). Sobieski: 'Tatarów prawie dotąd nie widać' (of the Tatars almost nothing is seen yet: letter VIII). They stayed largely out of the fight (Malden; pl.wikipedia)."],
-  ['05:00', [16.2860, 48.2105], 320, null, null, 'moving', "Jakub's diary has the khan trying to get round the right wing (Kluczycki pp. 70-72; place a sketch)."],
-  ['07:00', [16.2790, 48.2170], 320, null, null, 'formed'],
-  ['17:45', [16.2790, 48.2170], 320, null, null, 'moving', 'Off at the general charge (forces.md 7.5).'],
+  ['05:00', [16.2860, 48.2105], 320, null, null, 'moving', "Up onto the heights before the allied right: their task was to get round that wing (Kluczycki p. 63, his own reading); Dupont saw them the evening before 'haufenweise und ungeordnet' (in swarms, in no order) under the hills and woods (Kluczycki p. 62). Place a sketch."],
+  ['07:00', [16.2790, 48.2170], 320, null, null, 'formed', "On the heights, as Jakub has it: the Polish right reached 'bis zu den Höhen, wo die Tataren standen' (to the heights where the Tatars stood: Jakub's diary, Kluczycki p. 70)."],
+  ['12:40', [16.2790, 48.2170], 60, null, null, 'moving', "Down into the valley before the Polish right: 'ein tiefes Thal, in das die Türken und Tataren von dem rechten Flügel sich herabliessen' (a deep valley, into which the Turks and Tatars came down from the right wing: Jakub's diary, Kluczycki p. 70). Time and place a sketch."],
+  ['13:00', [16.2860, 48.2220], 60, null, null, 'engaged', "Under the Polish guns: 'wobei wir sie aus unseren Kanonen beschossen' (and we fired on them with our cannon: Jakub's diary, Kluczycki p. 70). No charge followed."],
+  ['13:40', [16.2860, 48.2220], 240, null, null, 'moving', 'Back up out of range (sketch). For the rest of the day they stood off: the Tatars stayed largely out of the fight (Malden; pl.wikipedia).'],
+  ['14:10', [16.2790, 48.2170], 60, null, null, 'formed'],
+  ['17:45', [16.2790, 48.2170], 60, null, null, 'moving', 'Off at the general charge (forces.md 7.5).'],
   ['18:30', [16.2900, 48.1990], 170, 600, 150, 'gone'],
 ]);
 
