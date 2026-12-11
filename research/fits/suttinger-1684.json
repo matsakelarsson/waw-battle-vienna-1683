@@ -1,0 +1,115 @@
+{
+  "image": "suttinger-1684-plan.jpg",
+  "source": "Daniel Suttinger, 'Wienn in Oesterreich ... in gegenwaertigen Riss verfertiget', 11 December 1684, the city as of 1683, SW at the top; Albert Camesina's lithograph (1876) of the lost original; Wikimedia Commons, public domain (File:Wien Plan-Suttinger-1683(1684).jpg)",
+  "note": "3840 x 3636 px, about 0.5 m a pixel. Control points are churches that still stand (their OSM centroid against the middle of the drawn church) and the three gates of 1683 (the gate in the curtain, from the OGD fortification layer).",
+  "control": [
+    {
+      "name": "St. Stephan",
+      "px": [
+        1415,
+        1965
+      ],
+      "lonlat": [
+        16.37317,
+        48.20849
+      ],
+      "ref": "OSM way 212496461"
+    },
+    {
+      "name": "St. Peter (rebuilt 1702 on the same site)",
+      "px": [
+        1930,
+        1870
+      ],
+      "lonlat": [
+        16.36998,
+        48.20944
+      ],
+      "ref": "OSM way 23329490"
+    },
+    {
+      "name": "Michaelerkirche",
+      "px": [
+        2120,
+        1355
+      ],
+      "lonlat": [
+        16.36742,
+        48.20802
+      ],
+      "ref": "OSM way 107974071"
+    },
+    {
+      "name": "Alte Burg (Schweizerhof)",
+      "px": [
+        2010,
+        1280
+      ],
+      "lonlat": [
+        16.36556,
+        48.207
+      ],
+      "ref": "OSM node 9550184352 (Schweizerhof)"
+    },
+    {
+      "name": "Minoritenkirche",
+      "px": [
+        2760,
+        1350
+      ],
+      "lonlat": [
+        16.36382,
+        48.2095
+      ],
+      "ref": "OSM way 305823756"
+    },
+    {
+      "name": "Schottenkirche",
+      "px": [
+        2700,
+        2210
+      ],
+      "lonlat": [
+        16.36499,
+        48.21201
+      ],
+      "ref": "OSM way 29469492"
+    },
+    {
+      "name": "Stubentor (gate in the curtain)",
+      "px": [
+        700,
+        2215
+      ],
+      "lonlat": [
+        16.37898,
+        48.20764
+      ],
+      "ref": "OGD STADTBEFESTIGOGD Stubentor 1025-1026"
+    },
+    {
+      "name": "Kaerntnertor",
+      "px": [
+        1300,
+        790
+      ],
+      "lonlat": [
+        16.3695,
+        48.20235
+      ],
+      "ref": "OGD STADTBEFESTIGOGD Kaerntnertor 1000-1007"
+    },
+    {
+      "name": "Schottentor",
+      "px": [
+        3100,
+        2070
+      ],
+      "lonlat": [
+        16.36348,
+        48.21485
+      ],
+      "ref": "OGD STADTBEFESTIGOGD Schottentor 987-990"
+    }
+  ]
+}

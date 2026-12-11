@@ -1,0 +1,93 @@
+{
+  "image": "jla-sektion-71.jpg",
+  "source": "Josephinische Landesaufnahme (first military survey), Lower Austria, Sektion 71 (Vienna), surveyed 1773-1781, 1:28,800, north at the top; Oesterreichisches Staatsarchiv, Kriegsarchiv; Wikimedia Commons scan, public domain (File:Josephinische Landesaufnahme Wien.jpeg)",
+  "note": "7320 x 4874 px, about 2.3 m a pixel. The sheet stops a little north of Heiligenstadt and Sievering: the Kahlenberg is on the next sheet, not found online under an open licence. Villages are drawn as rows of red houses, so a village point is the house or crossing nearest the church.",
+  "control": [
+    {
+      "name": "St. Stephan (the cross)",
+      "px": [
+        3075,
+        2065
+      ],
+      "lonlat": [
+        16.37317,
+        48.20849
+      ],
+      "ref": "OSM way 212496461"
+    },
+    {
+      "name": "St. Peter (the round church)",
+      "px": [
+        2990,
+        2022
+      ],
+      "lonlat": [
+        16.36998,
+        48.20944
+      ],
+      "ref": "OSM way 23329490"
+    },
+    {
+      "name": "Augartenpalais",
+      "px": [
+        3060,
+        1345
+      ],
+      "lonlat": [
+        16.37993,
+        48.22232
+      ],
+      "ref": "OSM way 23329567",
+      "skip": true,
+      "why_skipped": "the drawn garden palace may not be the Augarten one: its bearing from St. Stephan is 19 deg off every other point"
+    },
+    {
+      "name": "Waehring, church",
+      "px": [
+        2330,
+        1240
+      ],
+      "lonlat": [
+        16.34448,
+        48.2259
+      ],
+      "ref": "OSM way 27116451 (St. Gertrud)"
+    },
+    {
+      "name": "Hernals, church",
+      "px": [
+        1960,
+        1625
+      ],
+      "lonlat": [
+        16.33185,
+        48.21707
+      ],
+      "ref": "OSM way 25429496 (Kalvarienbergkirche)"
+    },
+    {
+      "name": "Ottakring, west end of the village",
+      "px": [
+        1150,
+        1810
+      ],
+      "lonlat": [
+        16.30874,
+        48.21347
+      ],
+      "ref": "OSM way 27231021 (Alt Ottakring)"
+    },
+    {
+      "name": "Dornbach, church",
+      "px": [
+        760,
+        1050
+      ],
+      "lonlat": [
+        16.29849,
+        48.22898
+      ],
+      "ref": "OSM way 139449263"
+    }
+  ]
+}

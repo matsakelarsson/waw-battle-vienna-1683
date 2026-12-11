@@ -1,0 +1,12 @@
+{
+  "image": "hohensinner-1632.jpg",
+  "source": "Hohensinner, Lager, Sonnlechner et al. (2013), 'Changes in water and land: the reconstructed Viennese riverscape from 1500 to the present', Water History 5:145-172, Fig. 3, 'Reconstructed state of the Danube riverscape in Vienna in 1632' (GIS reconstruction, FWF project ENVIEDAN); open access, CC BY (doi:10.1007/s12685-013-0074-2)",
+  "note": "709 x 1005 px cut from the PDF, about 20 m a pixel (scale bar 1,500 m); north at the top. A GIS map, so the fit tests only my reading of the points. Villages are brown patches: a point is the patch's middle against the old village green or church.",
+  "control": [
+    { "name": "St. Stephan (black dot in the city)", "px": [98, 567], "lonlat": [16.37317, 48.20849], "ref": "OSM way 212496461" },
+    { "name": "Jedlesee", "px": [162, 132], "lonlat": [16.38550, 48.26970], "ref": "OSM way 216478859 (Maria-Loretto-Kirche)" },
+    { "name": "Eipeldau (Leopoldau)", "px": [428, 187], "lonlat": [16.43848, 48.26312], "ref": "OSM way 30578608 (Leopoldauer Platz)" },
+    { "name": "Kagran", "px": [450, 284], "lonlat": [16.44388, 48.25008], "ref": "Kagraner Platz (OSM node 2303315581 on it)" },
+    { "name": "Stadlau", "px": [475, 455], "lonlat": [16.45228, 48.22329], "ref": "OSM way 90422976 (Stadlau church)" }
+  ]
+}

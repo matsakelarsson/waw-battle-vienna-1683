@@ -1,0 +1,388 @@
+id: vienna-1683
+name: Battle of Vienna
+war: great-turkish-war
+step: 1
+start: "1683-09-12T03:00"
+end: "1683-09-12T22:00"
+view: { center: [16.333, 48.245], size_km: [9.4, 11] }
+
+sides:
+  - { id: hb, name: "The Emperor's army and the German princes", ink: purple, polities: [habsburg] }
+  - { id: pl, name: "The Polish crown army", ink: magenta, polities: [poland-lithuania] }
+  - { id: ot, name: "The Ottoman army and its vassals", ink: teal, polities: [ottoman, crimean-khanate] }
+
+terrain:
+  relief:
+    base_smoothing_m: 30      # the bare-earth model is already free of trees and houses; this only softens terraces and road cuts
+    exaggeration: 1.5         # 380 m from the river to the Hermannskogel in 5 km: real relief, little needed (topography.md 1)
+    contour_interval_m: 20    # 157-543 m: about 19 levels
+    elevation:
+      grid: research/downloads/topo-bev-dtm-5m
+      source: "Höhendaten: © BEV, CC BY 4.0 (the 5 m terrain model of Austria, research/dem.mjs)"
+    exclude:
+@@EXCLUDES@@
+  ground:
+    default: { kind: stubble, text: "Open ground of the plain and the lower slopes, the grain long harvested: firm going, broken by field banks and lanes.", source: "Franziszeischer Kataster 1829 (topography.md 6): the ground between the parcels the map draws", estimate: true, why: "The Kataster's small parcels are left out; most of the plain was fields" }
+    areas:
+@@AREAS@@
+  features:
+@@FEATURES@@
+    - { kind: church, name: Camaldolese hermitage, aliases: ["the Camaldolese", "Camaldolese convent", "the convent"], at: [16.33682, 48.27493], text: "The hermitage of St. Joseph on the Josephsberg (today's Kahlenberg), founded in 1628, burnt by the Ottomans in July 1683: the 'abgebrandtes Kloster' (burnt convent) the Saxons held on the 11th. One tradition puts the Mass of the 12th here.", source: "de.wikipedia 'Kahlenberg'; Saxon relation 1683 p. 2; Loschge 1683 (topography.md 2, 5)" }
+    - { kind: castle, name: Kahlenberg castle, at: [16.34644, 48.27799], text: "On the hill the sources call the Kahlenberg, today's Leopoldsberg: the Babenberg castle, a ruin since 1529, and the chapel of St. Leopold that Leopold I founded in 1679, half built and wrecked by the Ottomans in 1683. Kriegsjahr puts the Mass of the 12th here; the five signal guns were fired from this hill.", source: "de.wikipedia 'Leopoldsberg'; Kriegsjahr 1883 pp. 250-251 (topography.md 2)" }
+    - { kind: church, name: St. Stephen's, named: false, at: [16.37310, 48.20850], text: "The cathedral.", source: "topography.md 4" }
+    - { kind: church, name: St. Michael in Heiligenstadt, named: false, at: [16.35542, 48.25359], source: "OpenStreetMap way 100963254 (topography.md 5)" }
+    - { kind: earthwork, name: Türkenschanze, aliases: ["the Türkenschanze", "redoubt"], lines: [[[16.33515, 48.23200], [16.33585, 48.23200], [16.33585, 48.23240], [16.33515, 48.23240], [16.33515, 48.23200]]], text: "The 'Turks' redoubt' between Döbling and Weinhaus, a battery Kara Mustafa had dug on the night of the 11th, with six metal guns (the Saxon relation) or ten (Hammer). Stormed about five in the afternoon.", source: "Renner 1883 p. 434; Josephinische Landesaufnahme, Sektion 71, 'Türken-Schanz' (fits/jla-sektion-71.json) (topography.md 2)", estimate: true, why: "Placed from the 1770s survey to about 160 m; its outline is a guess" }
+    - { kind: building, name: "Kara Mustafa's tent", aliases: ["the vizier's tent", "vizier's tent"], polygon: [[16.31570, 48.20140], [16.31630, 48.20140], [16.31630, 48.20175], [16.31570, 48.20175]], text: "The grand vizier's tent on the Schmelz, a palace of tents. Sobieski slept in it on the night of the battle.", source: "Wien Geschichte Wiki, 'Zweite Türkenbelagerung' (chronology.md A8); Camesina 1865 p. 133", estimate: true, why: "On the Schmelz; its place there is not known nearer" }
+    - { kind: gate, name: Burgtor, named: false, at: [16.36200, 48.20650], source: "OGD Stadt Wien STADTBEFESTIGOGD (topography.md 7)" }
+    - { kind: gate, name: Schottentor, at: [16.36350, 48.21480], source: "OGD Stadt Wien STADTBEFESTIGOGD (topography.md 7)" }
+    - { kind: gate, name: Kärntnertor, named: false, at: [16.36950, 48.20230], source: "OGD Stadt Wien STADTBEFESTIGOGD (topography.md 7)" }
+    - { kind: gate, name: Stubentor, named: false, at: [16.37900, 48.20760], source: "OGD Stadt Wien STADTBEFESTIGOGD (topography.md 7)" }
+    - { kind: hill, name: "Leopoldsberg (then the Kahlenberg)", aliases: ["the Leopoldsberg"], at: [16.34501, 48.27823], text: "426 m. In 1683 this hill was the Kahlenberg; it took St. Leopold's name after the church on it was consecrated in 1693.", source: "BEV terrain model; de.wikipedia 'Leopoldsberg' (topography.md 2)" }
+    - { kind: hill, name: "Kahlenberg (then the Josephsberg)", aliases: ["Josephsberg"], at: [16.33253, 48.27643], text: "484 m. In 1683 the Sauberg or, after 1628, the Josephsberg, with the Camaldolese hermitage; it took the name Kahlenberg after its neighbour became the Leopoldsberg.", source: "BEV terrain model; de.wikipedia 'Kahlenberg' (topography.md 2)" }
+    - { kind: hill, name: Nussberg, at: [16.34362, 48.26881], text: "342 m, a spur of vineyards over Nussdorf: Ottoman outposts on the 11th, Leslie's battery through the night, and the first fight before dawn.", source: "BEV terrain model; Kriegsjahr 1883 pp. 248-249 (topography.md 2)" }
+    - { kind: hill, name: Hermannskogel, at: [16.29469, 48.27081], text: "543 m, the highest of the hills.", source: "BEV terrain model (topography.md 2)" }
+    - { kind: hill, name: Vogelsangberg, at: [16.31100, 48.27270], text: "The centre's crest on the 11th and the morning of the 12th (Kriegsjahr p. 247).", source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Dreimarkstein, at: [16.28423, 48.25870], text: "455 m: the Poles' crest on the 11th, with the Rosskopf beyond the map's west edge (Kriegsjahr p. 247).", source: "BEV terrain model (topography.md 2)" }
+    - { kind: hill, name: Schafberg, at: [16.29218, 48.23989], source: "BEV terrain model (topography.md 2)" }
+    - { kind: hill, name: Gallitzinberg, aliases: ["Galizinberg"], at: [16.27339, 48.22036], text: "393 m (today's Wilhelminenberg). Kriegsjahr's 'Galizinberg' (pp. 248, 255): the lent battalions stood on its slopes over Dornbach.", source: "BEV terrain model (topography.md 2)" }
+    - { kind: hill, name: Latisberg, named: false, at: [16.31440, 48.26700], source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Pfaffenberg, named: false, at: [16.30860, 48.26170], source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Hackenberg, named: false, at: [16.31440, 48.25070], source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Michaelerberg, named: false, at: [16.28890, 48.24560], source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Heuberg, named: false, at: [16.27490, 48.22960], source: "OpenStreetMap peak (topography.md 2)" }
+    - { kind: hill, name: Schmelz, aliases: ["the Schmelz"], at: [16.31910, 48.19910], text: "The open ground west of the city, where the grand vizier had his tent.", source: "OpenStreetMap; Wien Geschichte Wiki (topography.md 1)" }
+
+people:
+  - id: sobieski
+    name: John III Sobieski
+    role: "King of Poland, aged 54, commander of the whole relief army by the agreement of the princes, and of the Poles on the right himself. 'A blue cloth kontusz and a white silk żupan, on a spirited dun horse', with a standard of falcon feathers carried before him to show where he was (Kochowski)."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", at: [16.28400, 48.25600] }
+      - { t: "1683-09-12T03:10", at: [16.28400, 48.25600] }
+      - { t: "1683-09-12T03:55", at: [16.33650, 48.27470] }
+      - { t: "1683-09-12T05:10", at: [16.33650, 48.27470] }
+      - { t: "1683-09-12T06:30", at: [16.28800, 48.26100] }
+      - { t: "1683-09-12T06:35", with: pl-hus-centre }
+    events:
+      - { t: "1683-09-12T03:00", kind: action, at: [16.28400, 48.25600], text: "Writes to the queen 'o trzeciey przededniem' (at three, before dawn), on the right wing by the foot: 'Działa zmrużyć oka nie dały' (the guns did not let us close an eye). He expects the battle itself to be two days off (letter VIII)." }
+      - { t: "1683-09-12T04:00", kind: action, at: [16.33650, 48.27470], text: "Serves the Mass said by Marco d'Aviano, and knights his son Jakub (Kriegsjahr pp. 250-251, after Klopp). Where: the Leopold chapel (Kriegsjahr) or the burnt Camaldolese church (Dupont, an eyewitness); drawn at the Camaldolese." }
+      - { t: "1683-09-12T17:25", kind: command, at: [16.30507, 48.23227], text: "Leads the horse of the right and the centre, Polish and German, at the vizier (Kriegsjahr p. 259)." }
+      - { t: "1683-09-12T18:30", kind: action, at: [16.32053, 48.20972], text: "'It was a little past half an hour after Six when the King of Poland pass'd through the midst of' the camp (Dalerac p. 98). He spent the night in the vizier's tent (Camesina p. 133)." }
+  - id: jakub
+    name: Jakub Sobieski
+    role: "The king's eldest son, aged 15, at his father's side all day: 'a helmet on his head, armour on his breast, a sword at his side' (Kochowski). His father calls him 'Fanfanik brave au dernier point' (letter IX)."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", at: [16.28420, 48.25620] }
+      - { t: "1683-09-12T03:10", at: [16.28420, 48.25620] }
+      - { t: "1683-09-12T03:55", at: [16.33670, 48.27460] }
+      - { t: "1683-09-12T05:10", at: [16.33670, 48.27460] }
+      - { t: "1683-09-12T06:30", at: [16.28820, 48.26090] }
+      - { t: "1683-09-12T06:35", with: pl-hus-centre }
+    events:
+      - { t: "1683-09-12T04:05", kind: action, at: [16.33670, 48.27460], text: "Knighted by his father at the Mass (Kriegsjahr p. 251)." }
+  - id: lorraine
+    name: Charles of Lorraine
+    role: "Duke Charles V of Lorraine, aged 40, commander of the Emperor's army and of the left wing."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-inf-croy }
+      - { t: "1683-09-12T11:45", with: imp-inf-croy }
+      - { t: "1683-09-12T12:05", at: [16.35050, 48.25480] }
+      - { t: "1683-09-12T12:30", at: [16.35050, 48.25480] }
+      - { t: "1683-09-12T12:50", with: imp-inf-croy }
+    events:
+      - { t: "1683-09-12T12:15", kind: command, at: [16.35050, 48.25480], text: "At the Saxon foot he asks Goltz whether to rest content or push on. Goltz: the enemy is 'epouvantiret' (terrified) and must be followed. Lorraine: 'marchons donc' (let us march, then), and rides back to the Imperials (Saxon relation p. 3)." }
+      - { t: "1683-09-12T19:30", kind: action, at: [16.36150, 48.21850], text: "At the counterscarp of the city toward half past seven (Kriegsjahr p. 260)." }
+  - id: max-emanuel
+    name: Max Emanuel of Bavaria
+    role: "Elector of Bavaria, aged 21, with Waldeck over the centre; Kriegsjahr's table puts him at the head of its first line (p. 239)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: bav-inf-1 }
+  - id: johann-georg
+    name: Johann Georg III of Saxony
+    role: "Elector of Saxony, aged 36, at the head of his Saxons. He held command with the horse of the left wing, not with his foot in the morning fight (Saxon relation p. 3)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: sax-cav-left }
+      - { t: "1683-09-12T08:45", with: sax-cav-left }
+      - { t: "1683-09-12T09:00", with: sax-inf-goltz }
+    events:
+      - { t: "1683-09-12T09:00", kind: action, at: [16.34200, 48.26400], text: "Comes up the hill to his foot and tells his generals he wished he had been with them (Saxon relation p. 3; the time is a guess)." }
+  - id: waldeck
+    name: Georg Friedrich of Waldeck
+    role: "Field marshal over the Franconian and Swabian Circle troops in the centre. In the morning he 'most strictly forbade' his general-major to move without his order; in the afternoon he again held back help for the Poles, 'since no one but he had command there': the Saxons' complaint (Saxon relation pp. 2-3)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: reich-inf-1 }
+  - id: ludwig-baden
+    name: Louis of Baden
+    role: "Margrave Ludwig Wilhelm of Baden-Baden, aged 28, over the first group of the left-wing horse: the later 'Türkenlouis'."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-cav-baden }
+      - { t: "1683-09-12T06:45", with: imp-cav-baden }
+      - { t: "1683-09-12T06:50", with: sax-drag }
+      - { t: "1683-09-12T08:25", with: sax-drag }
+      - { t: "1683-09-12T08:30", with: imp-cav-baden }
+      - { t: "1683-09-12T18:35", with: imp-cav-baden }
+      - { t: "1683-09-12T18:40", with: sax-drag }
+    events:
+      - { t: "1683-09-12T07:10", kind: command, at: [16.35050, 48.26900], text: "Takes the Saxon dragoons from the second line, dismounts them and drives the Turks off the hill above Croÿ's foot (Saxon relation p. 3)." }
+      - { t: "1683-09-12T19:00", kind: action, at: [16.35750, 48.21350], text: "Into the Ottoman trenches with the dragoons, and joins hands with the garrison (Kriegsjahr p. 260; Vaelckeren 1684)." }
+  - id: hermann-baden
+    name: Hermann of Baden
+    role: "Margrave Hermann of Baden-Baden, Louis's uncle, president of the Emperor's war council, over the Imperial foot of the left (Kriegsjahr p. 238)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-inf-croy }
+  - id: eugene
+    name: Eugene of Savoy
+    role: "A volunteer of 19 with Louis of Baden's horse (Kriegsjahr p. 236). His brother Louis Julius had been killed in July. In December he was given a regiment of dragoons."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-cav-baden }
+  - id: goltz
+    name: Joachim von der Goltz
+    role: "The Saxon field marshal, old and ill, over the Saxon foot: he promised his men 'gut Quartier in Wien' (good quarters in Vienna) (Camesina p. 130)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: sax-inf-goltz }
+  - id: caprara
+    name: Aeneas Caprara
+    role: "General of cavalry over the left-wing horse, on the far left with Heissler's dragoons (forces.md 7.1)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-drag-heissler }
+  - id: moriz-croy
+    name: Moriz of Croÿ
+    role: "A prince of Croÿ, with his brother's Imperial foot."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-inf-croy }
+    events:
+      - { t: "1683-09-12T06:30", kind: killed, at: [16.35450, 48.26600], text: "'During these hot Skirmishes on the Mountains, the Christians lost near 100 Men, among whom … Prince Maurice of Croy … the Prince his Brother … was wounded there in his Shoulder' (True Relation 1683)." }
+  - id: starhemberg
+    name: Ernst Rüdiger von Starhemberg
+    role: "'Captain General and Governor in Chief of Vienna and the Forces there' (Vaelckeren 1684), who had held the city since July."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: gar-burg }
+    events:
+      - { t: "1683-09-12T18:50", kind: command, at: [16.36150, 48.20820], text: "Sallies into the approaches: 'Allein es war zu spät' (but it was too late): they were nearly empty (Camesina p. 71)." }
+  - id: d-aviano
+    name: Marco d'Aviano
+    role: "Capuchin friar and the Pope's envoy to the army. Sobieski writes that he saw a white dove fly over the army (letter IX)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", at: [16.33720, 48.27480] }
+    events:
+      - { t: "1683-09-12T04:00", kind: action, at: [16.33720, 48.27480], text: "Says the Mass, the king serving (Kriegsjahr pp. 250-251): in the Leopold chapel (Kriegsjahr, after Klopp) or in the burnt Camaldolese church (Dupont, via Kluczycki). Drawn here." }
+  - id: jablonowski
+    name: Stanisław Jabłonowski
+    role: "Grand Crown Hetman, aged 49, over the Polish right."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", with: pl-hus-right }
+  - id: sieniawski
+    name: Mikołaj Sieniawski
+    role: "Field Crown Hetman, aged 38, over the Polish left next to Waldeck. He died of dysentery on the way home that December."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", with: pl-hus-left }
+  - id: lubomirski
+    name: Hieronim Lubomirski
+    role: "Court Marshal of the Crown, with his own corps in the Emperor's pay; on the 12th it stood with Lorraine on the left, the only Polish horse there (Jabłonowski's relation; forces.md 2.4)."
+    side: hb
+    track:
+      - { t: "1683-09-12T03:00", with: imp-cav-lubomirski }
+  - id: katski
+    name: Marcin Kątski
+    role: "General of the Polish artillery and of the foot (Kriegsjahr p. 236)."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", with: pl-art }
+  - id: potocki
+    name: Stanisław Potocki
+    role: "Starost of Halicz, son of Andrzej Potocki, a rotmistrz (captain) of hussars."
+    side: pl
+    track:
+      - { t: "1683-09-12T03:00", with: pl-hus-centre }
+      - { t: "1683-09-12T14:35", with: pl-hus-centre }
+      - { t: "1683-09-12T14:40", with: pl-probe }
+    events:
+      - { t: "1683-09-12T15:05", kind: killed, at: [16.31389, 48.22870], text: "Falls at the head of his banner with 17 companions (Kluczycki p. 76); Kriegsjahr has him join Felix Potocki's banners of his own accord with his pancerni (p. 256). Sobieski mourns him (letter IX)." }
+  - id: kara-mustafa
+    name: Kara Mustafa
+    role: "Grand vizier, commanding the army before Vienna. He had overridden Ibrahim's advice to raise the siege and meet the relief with all his forces (Cantemir; Kriegsjahr pp. 241-242)."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: ott-centre-horse }
+      - { t: "1683-09-12T17:50", with: ott-centre-horse }
+      - { t: "1683-09-12T18:10", at: [16.31600, 48.20160] }
+      - { t: "1683-09-12T18:20", at: [16.31600, 48.20160] }
+      - { t: "1683-09-12T18:35", at: [16.33000, 48.19650] }
+    events:
+      - { t: "1683-09-12T18:15", kind: action, at: [16.31600, 48.20160], text: "Back at his tent, 'finding no man in his tent, laments his ill fortune with a flood of tears, takes up alone the standard of Mahomet' and flees (Cantemir, a later account): 'barely on one horse and in one coat' (Sobieski, letter IX)." }
+      - { t: "1683-09-12T18:35", kind: leaves, text: "Away to the south-east. He was strangled at Belgrade on 25 December on the sultan's order." }
+  - id: ibrahim
+    name: Ibrahim Pasha of Buda
+    role: "Beylerbey of Buda, over the Ottoman left against the Poles; at the council he had advised raising the siege (Cantemir; Kriegsjahr p. 241)."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: ott-left-horse }
+    events:
+      - { t: "1683-09-12T18:25", kind: leaves, text: "Off the field. The English relation of 1683 has 'Ibrahim Basha of Buda' strangled 'for first giving Ground', and Kriegsjahr has Kara Mustafa put him to death." }
+  - id: kara-mehmed
+    name: Kara Mehmed Pasha
+    role: "Pasha of Diyarbekir, over the Ottoman right against Lorraine: the vizier's favourite, 'because he never contradicted him' (Cantemir)."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: ott-right-horse }
+    events:
+      - { t: "1683-09-12T18:25", kind: leaves, text: "Off the field; he became beylerbey of Buda after Ibrahim (Cantemir)." }
+  - id: murad-giray
+    name: Murad Giray
+    role: "Khan of the Crimea, with the Tatars on the far left. Sobieski has the khan reproach the weeping vizier (letter IX)."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: tatars }
+    events:
+      - { t: "1683-09-12T18:25", kind: leaves, text: "Off with his Tatars. He was deposed later in 1683." }
+  - id: serban
+    name: Şerban Cantacuzino
+    role: "Prince of Wallachia, a vassal said to have sympathised with the Christians and kept out of the fight (en.wikipedia). His oak cross was found after the battle and set up in a chapel south of the city (Kriegsjahr p. 266)."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: ott-wallachians }
+    events:
+      - { t: "1683-09-12T16:40", kind: leaves, text: "Off south with the Wallachians." }
+  - id: kihaja
+    name: The Kihaja
+    role: "Kara Mustafa's lieutenant, over the trenches (Cantemir; Kriegsjahr names the Pasha of Damascus). Sobieski: 'Sein Kihaja … ist geblieben' (his Kihaja … fell) (Copia 1683); when and where is not told."
+    side: ot
+    track:
+      - { t: "1683-09-12T03:00", with: ott-trench-burg }
+
+moments:
+  - t: "1683-09-12T03:00"
+    title: Above the Turkish camp
+    body:
+      - "Since 14 July the grand vizier Kara Mustafa has besieged Vienna; by September its garrison under Starhemberg is worn down and its walls mined and breached before the Burg and Löwel bastions. On 9-11 September the relief army, Imperials, Saxons, Bavarians, Franconians and Swabians and the Polish crown army, about 70,000 men under King John III Sobieski, has come up through the Wienerwald from Tulln and Klosterneuburg. Since the 11th it stands on the crest from the Leopoldsberg, then called the Kahlenberg, to the Dreimarkstein (A1-A6)."
+      - "At three in the morning the king writes to the queen that they stand 'nad obozem Tureckim' (above the Turkish camp). A wind has blown 'straight into our eyes from the enemy' for twenty-six hours, and he expects the battle itself to be two days off (letter VIII). Below, the Ottoman camp fills the plain west and south of the city; the janissaries and most of the guns are in the trenches, and the vizier, Sobieski writes, has 'neither dug in … nor drawn his camp together' (A8)."
+    facts: [["Relief army", "about 70,000 (64,500-84,800 by source)"], ["Ottoman army", "about 60,000 against the relief and 20,000 in the trenches (30,000-107,000 by source)"], ["Sunrise", "05:32 local time"]]
+    view: { center: [16.320, 48.245], size_km: [9.4, 11] }
+  - t: "1683-09-12T04:00"
+    title: Mass on the hill, fighting below
+    body:
+      - "Marco d'Aviano, the Pope's Capuchin envoy, says Mass with the king serving, and Sobieski knights his son Jakub. Kriegsjahr puts it at four in the Leopold chapel on the Leopoldsberg; Dupont, who was there, in the burnt church of the Camaldolese; the map draws it at the Camaldolese hermitage (B1)."
+      - "'Der Kampf begann noch vor Tagesanbruch' (the fight began before daybreak): the Ottoman foot sent to the hills on the 11th push up through the vineyards against the left wing as it forms, and against Leslie's battery, dug on the Nussberg in the night (Kriegsjahr p. 249; B2)."
+    view: { center: [16.346, 48.270], size_km: [3, 3] }
+  - t: "1683-09-12T05:35"
+    title: Five guns
+    body:
+      - "'Fünf am Leopolds-Berge gelöste Kanonenschüsse gaben das Signal zur allgemeinen Vorrückung' (five guns fired on the Leopoldsberg gave the signal for the general advance: Kriegsjahr p. 250); no source gives its time, which is put here just after sunrise (B3). From the city they see 'the Christian Troops marching down the Neighbouring Mountains of Kalemberg' (True Relation 1683), and people crowd onto the bastions to watch (B4)."
+      - "The left goes first: the Imperial foot down the slopes above Kahlenbergerdorf, the Saxons down from the Camaldolese to a fence on a bank a man high, then into the hollow ways (Saxon relation p. 2)."
+    view: { center: [16.348, 48.268], size_km: [3.4, 3.4] }
+  - t: "1683-09-12T06:30"
+    title: The fight in the hollow ways
+    body:
+      - "Three times the Ottoman foot come back at the left. The Imperial foot waver and five Saxon battalions restore the line; Prince Croÿ rushes Nussdorf with two battalions and is thrown back, wounded in the shoulder, and his brother Moriz is killed (Malden pp. 96-97; True Relation 1683; B5, E9). Louis of Baden dismounts the Saxon dragoons and clears the hill above Croÿ's foot (Saxon relation p. 3)."
+    view: { center: [16.350, 48.266], size_km: [2.6, 2.6] }
+  - t: "1683-09-12T08:00"
+    title: The left waits
+    body:
+      - "'Um 8 Uhr Morgens standen die Kaiserlichen in den Hohlwegen des Kahlenbergerbaches' (at 8 the Imperials stood in the hollow ways of the Kahlenberg brook: Camesina p. 129). Lorraine halts the left to let the centre and the right come up: they have farther to go (Kriegsjahr p. 252; B6)."
+    view: { center: [16.335, 48.262], size_km: [5, 5] }
+  - t: "1683-09-12T10:00"
+    title: The whole line moves
+    body:
+      - "The English prints put the start of the general fight about ten; Dalerac has the guns on the hill open about ten and the fight begin on all sides 'just past Eleven'; Kunitz's diary has the battle from nine (B7, E1). The centre, Bavarians, Franconians and Swabians under the Elector Max Emanuel and Waldeck, comes down the valleys of the Grinzing brook and the Krottenbach toward Sievering and Neustift, having 'scarce fired a shot' (Malden p. 98; B9). On the left Nussdorf is carried with Leslie's guns, Baden's dragoons and Heissler's men (Camesina p. 130; B8)."
+    view: { center: [16.335, 48.258], size_km: [6, 6] }
+  - t: "1683-09-12T12:00"
+    title: Nussdorf and Heiligenstadt
+    body:
+      - "'Mittags hatte die Armee am linken Flügel ihre Stellung in Nussdorf und vor Heiligenstadt genommen' (by midday the left held Nussdorf and the ground before Heiligenstadt: Camesina p. 130); the Saxons took Heiligenstadt 'gegen Mittag' (toward noon: Kriegsjahr p. 254). The Ottoman right falls back on the defiles of Döbling (B10)."
+      - "Lorraine rides to the Saxon foot and asks Goltz whether to rest or go on. Goltz: the enemy is terrified and must be followed. 'Marchons donc' (Saxon relation p. 3). But first comes a pause of more than an hour (Camesina p. 131): 'never was there a hotter day known than this' (Dalerac p. 96). The Poles halt in the woods and eat; the siege guns and the city's guns go on firing (B11)."
+    view: { center: [16.350, 48.255], size_km: [3.6, 3.6] }
+  - t: "1683-09-12T13:30"
+    title: The Poles come out of the woods
+    body:
+      - "Kriegsjahr has the head of the Polish wing at Dornbach 'nach 1 Uhr' (after one); Camesina and Hammer put the hussars' appearance toward two (B12, E2). They come out of the woods by Neuwaldegg and Dornbach, with four battalions of German foot lent to the king and the Polish foot covering the way out of the defile, and the Polish guns on the height north of Dornbach (Kriegsjahr p. 255). The allied line now runs 'von Dornbach über Gersthof, Unter-Sievering bis Heiligenstadt' (Renner p. 435)."
+      - "The vizier turns to meet them: he 'brought every one of his troops against my right wing' (Sobieski, letter IX)."
+    view: { center: [16.305, 48.233], size_km: [4, 4] }
+  - t: "1683-09-12T14:45"
+    title: The probe
+    body:
+      - "Sobieski tries the Ottoman line. The Crown Equerry Mieczyński's light horse and a hussar banner under lieutenant Zbierzchowski charge, and are thrown back by Ibrahim's horse onto the lent battalions (Kriegsjahr p. 256; B13). Stanisław Potocki falls at the head of his banner (Kluczycki p. 76). en.wikipedia has the probe at 16:00."
+    view: { center: [16.302, 48.229], size_km: [2.6, 2.6] }
+  - t: "1683-09-12T15:30"
+    title: Döbling
+    body:
+      - "The left and the centre go on (en.wikipedia: 15:30; B14). The Imperials along the Danube arm and the Saxons by Oberdöbling push the Ottoman right out of Unterdöbling and Oberdöbling; the Franconians and Bavarians come down the Krottenbach toward Gersthof and Weinhaus. 'Um vier Uhr waren die Türken bis an ihr Hauptlager … zurückgekehrt' (at four the Turks had fallen back to their main camp: Hammer p. 413)."
+    view: { center: [16.340, 48.242], size_km: [3.6, 3.6] }
+  - t: "1683-09-12T17:00"
+    title: The Türkenschanze
+    body:
+      - "'Es war etwa 5 Uhr Abends' (it was about five in the evening) when the Imperials crossed the Krottenbach into the camp and the Türkenschanze fell with its six guns (Kriegsjahr p. 258). Camesina gives the redoubt to the Saxons and Franconians, Malden to Louis of Baden's dragoons (E5); the Saxons say its guns fired too high. Waldeck's battalions fall on the janissaries' flank (Kriegsjahr p. 259)."
+    view: { center: [16.337, 48.233], size_km: [2, 2] }
+  - t: "1683-09-12T17:25"
+    title: The charge
+    body:
+      - "Sobieski gathers the horse of the right and the centre, Polish and German, and leads it at the vizier's position between Hernals and Breitensee, where about 20,000 Ottoman horse stand (Kriegsjahr p. 259; B15), with Rabatta's and Bayreuth's horse on the Poles' left (Kriegsjahr p. 256)."
+      - "When: about five (Kriegsjahr; Camesina has victory certain by five), or six (the English and Polish Wikipedias); the map takes half past five, which leaves the king crossing the camp at half past six, as Dalerac says (E4)."
+    view: { center: [16.312, 48.226], size_km: [3.4, 3.4] }
+  - t: "1683-09-12T18:05"
+    title: The camp taken
+    body:
+      - "The Ottoman horse breaks, and the whole army runs south and east through its camp. 'The City was relieved on Sunday about Five of the Clock in the Afternoon' (True Relation 1683); 'gegen 6 Uhr Abends hatte die Belagerung Wiens ihr Ende' (toward six the siege of Vienna was at an end: Camesina p. 132) (B16, E3)."
+      - "The vizier flees 'barely on one horse and in one coat' (Sobieski, letter IX). 'Działa wszystkie, Obóz wszystek … dostały się w ręce nasze' (all the guns, the whole camp … fell into our hands): 117 guns, 25,000 tents, and the vizier's great standard, which the king sent to the Pope (Kriegsjahr pp. 264-265). 'It was a little past half an hour after Six when the King of Poland pass'd through the midst of' the camp (Dalerac p. 98). The sun sets at 18:19."
+    view: { center: [16.325, 48.212], size_km: [4.4, 4.4] }
+  - t: "1683-09-12T18:45"
+    title: Into the trenches
+    body:
+      - "'Zwischen Tag und Nacht' (between day and night) Lorraine sends Louis of Baden through the Rossau to the trenches with Heissler's and the Saxon dragoons (Renner p. 436; Camesina p. 132). 'Prince Lewis of Baden and Colonel Hersles entered their Trenches, at the same time Count Staremburgh sallied and seconded them, and repulsed the Janizaries' (True Relation 1683). The approaches were nearly empty: 'Allein es war zu spät' (but it was too late: Camesina p. 71). Lorraine reaches the counterscarp toward half past seven (Kriegsjahr p. 260; B17)."
+    view: { center: [16.360, 48.212], size_km: [2.2, 2.2] }
+  - t: "1683-09-12T20:00"
+    title: Night
+    body:
+      - "The janissaries left in the approaches fire 'till Ten at Night' (Dalerac p. 99) and are cut down in the dark (Sobieski, letter IX). Four companies go into the trenches 'with Torches and lighted Straw, but found nothing but Dead Bodies' (True Relation 1683). The night is 'the darkest that ever was seen' (Dalerac p. 100): the moon rises only at 21:34. The armies stay in battle order (Camesina p. 133); the king sleeps in the vizier's tent (B18-B19)."
+      - "The battle cost the allies about 1,500 dead and wounded (600 to 4,000 by source) and the Ottomans about 10,000 (5,000 to 20,000); the siege had cost the Ottomans about 48,500 dead by their own muster and the garrison some 5,000 (Kriegsjahr pp. 261-262; forces.md 6). Leopold entered his city on the 14th; on the 15th he met Sobieski near Schwechat and did not raise his hat (Sobieski, letter X). The war went on until 1699."
+    view: { center: [16.333, 48.230], size_km: [7, 7] }
+
+weather:
+  text: "A storm wind had blown 'straight into our eyes from the enemy', from the east, for twenty-six hours by 3 a.m. (Sobieski, letter VIII); it dropped in the morning, and the afternoon was 'never … a hotter day' (Dalerac p. 96): clear, dry and dusty, with the smoke of the batteries and the city. The night was 'the darkest that ever was seen' (Dalerac p. 100) until the moon rose at 21:34."
+  source: "Sobieski, letter VIII; Dalerac 1700 pp. 96, 100; Malden 1883; Camesina 1865 p. 124 (time-of-day.md 5)"
+  haze:
+    - { t: "1683-09-12T03:00", amount: 0.05 }
+    - { t: "1683-09-12T09:00", amount: 0.1 }
+    - { t: "1683-09-12T14:00", amount: 0.25 }
+    - { t: "1683-09-12T18:00", amount: 0.3 }
+    - { t: "1683-09-12T22:00", amount: 0.15 }
+  wind: { from: 100, kmh: 6 }
+
+notes:
+  - "The main sources are the letters Sobieski wrote to the queen at 3 a.m. on the 12th and on the night of the 13th; the Saxon corps' relation of 1683; Dalerac, the queen's secretary, with the Polish army; the English prints of 1683 translated from Vienna's; and the city syndic Vaelckeren's diary. The hour-by-hour sequence is the Austrian staff history Das Kriegsjahr 1683 (1883) and Camesina (1865), both compiled from the reports. The Ottoman chroniclers (Silahdar) could not be read; the Ottoman side is known here through Hammer, Cantemir and Kriegsjahr."
+  - "Time. The map keeps Vienna local mean time, which is the sources' sun time within four minutes. No account of 1683 gives more than a handful of times, and they disagree by an hour or more, mostly because they time different things: the first skirmish (before dawn), the general advance (after sunrise), the whole line engaged (ten or eleven). The great charge is put at 17:30, between Kriegsjahr (after five) and the Polish and English Wikipedias (six)."
+  - "Names. The hills over the Danube swapped names after the battle: the sources' Kahlenberg is today's Leopoldsberg, and their Camaldolese convent stands on today's Kahlenberg, then the Josephsberg. The map labels both."
+  - "Ground. The vineyards, woods, meadows and fields are the Franziszeischer Kataster of 1829, the first parcel survey, read back to 1683; the woods of the high ridges it did not survey are filled in. The suburbs built after 1683 are left out, and the camp and the glacis are drawn instead from the sources, as is the Danube of 1829, whose arms had moved since 1683. The relief is the Austrian 5 m terrain model (BEV), with railway, motorway and quarry works filled in. The camp's outline, the trenches and the Türkenschanze are estimates, marked so."
+  - "Units. The relief army is drawn in 40 blocks, the garrison in 3 and the Ottoman army in 12, after the order of battle in Kriegsjahr and the Saxon relation; many positions between the moments the sources describe are sketches, marked so in the units' notes. Lubomirski's corps stood on the left with Lorraine, not with the Poles. Ottoman strengths are the most uncertain: from 30,000 to 107,000 against the relief by source; the map takes about 60,000, with 20,000 in the trenches."
+  - "Not told here, for want of a source of the time: 'Venimus, vidimus, Deus vicit' (said to be from the king's letter to the Pope), and Kolschitzky and the first coffee house; his petitions of 1684 do not mention coffee. The standard sent to Rome was the vizier's; whether it was the Prophet's banner is doubtful."
+
+sources:
+  - { title: "Jan III Sobieski, letters to Queen Marie Casimire (ed. Raczyński), Polish Wikisource", url: "https://pl.wikisource.org/wiki/Listy_Jana_Trzeciego_Kr%C3%B3la_Polskiego/ca%C5%82o%C5%9B%C4%87" }
+  - { title: "Ausführliche Relation von der … Victoria (the Saxon relation, 1683)", url: "https://archive.org/details/pbc.gda.pl.Nl_7_8_adl57" }
+  - { title: "F.-P. Dalerac, Polish Manuscripts (London 1700)", url: "https://archive.org/details/bim_early-english-books-1641-1700_polish-manuscripts-or-t_dalerac-francois-paulin_1700" }
+  - { title: "A True and Exact Relation of the Raising of the Siege of Vienna (London 1683)", url: "https://archive.org/details/bim_early-english-books-1641-1700_a-true-and-exact-relatio_1683_1" }
+  - { title: "J. P. von Vaelckeren, A Relation or Diary of the Siege of Vienna (London 1684)", url: "https://archive.org/details/bim_early-english-books-1641-1700_a-relation-or-diary-of-t_valcaren-johann-peter-v_1684" }
+  - { title: "Das Kriegsjahr 1683 (k. k. Kriegs-Archiv, Wien 1883)", url: "https://archive.org/details/kpbc.umk.pl.Gromadzenie_POPC_009_06_HD_011_230599" }
+  - { title: "A. Camesina, Wiens Bedrängniss im Jahre 1683 (1865)", url: "https://archive.org/details/berichteundmitt05wiengoog" }
+  - { title: "H. E. Malden, Vienna 1683 (1883)", url: "https://archive.org/details/viennahistorycons00mald" }
+  - { title: "V. von Renner, Wien im Jahre 1683 (1883)", url: "https://archive.org/details/wienimjahregesc00renngoog" }
+  - { title: "F. Kluczycki, documents on John III (1883)", url: "https://archive.org/details/knigjohanniiivo00klucgoog" }
+  - { title: "J. von Hammer-Purgstall, Geschichte des osmanischen Reiches, vol. 6 (1830)" }
+  - { title: "Franziszeischer Kataster 1829, the city's fortification and the historic waters (Stadt Wien open data, CC BY 4.0)" }
+  - { title: "D. Suttinger, the Ottoman approaches before Vienna (Wien Museum 59011, CC0)", url: "https://sammlung.wienmuseum.at/images/objects/59011/519835_full.jpg" }
+  - { title: "Wikipedia: Battle of Vienna", url: "https://en.wikipedia.org/wiki/Battle_of_Vienna" }

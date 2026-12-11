@@ -1,0 +1,20 @@
+{
+  "image": "suttinger-1688-wm593923.jpg",
+  "source": "Daniel Suttinger, engr. Mauritius Bodenehr, 'Grund-Riss und Situation der Kayserl. Haupt und Residentz-Statt Wienn', 1688, ca. 1:17,900, SW at the top; Wien Museum inv. 106261/4, CC0 (https://sammlung.wienmuseum.at/en/object/593923/)",
+  "note": "3500 x 2405 px. Places drawn as small vignettes, so a point is the church or the middle of the houses. Suttinger squeezes the hills between the Kahlenberg and Dornbach.",
+  "control": [
+    { "name": "Hofburg (the '1.' in its court)", "px": [1475, 870], "lonlat": [16.3658, 48.2063], "ref": "OSM relation 3898175" },
+    { "name": "Leopoldsberg castle and chapel ('56')", "px": [2708, 1062], "lonlat": [16.34685, 48.27787], "ref": "OSM way 98728056 (St. Leopold)" },
+    { "name": "Camaldolese monastery (Kahlenberg, St. Josef)", "px": [2688, 828], "lonlat": [16.33682, 48.27493], "ref": "OSM way 26531578" },
+    { "name": "Kahlenbergerdorf, church", "px": [2640, 1160], "lonlat": [16.35488, 48.27445], "ref": "OSM way 172471258 (St. Georg)" },
+    { "name": "Klosterneuburg, abbey church", "px": [2975, 1048], "lonlat": [16.32596, 48.30727], "ref": "OSM node 11230505327" },
+    { "name": "Klosterneuburg, St. Martin", "px": [3062, 1045], "lonlat": [16.31893, 48.31422], "ref": "OSM way 105905516" },
+    { "name": "Weidling, church", "px": [2985, 912], "lonlat": [16.30878, 48.29083], "ref": "OSM way 137115376" },
+    { "name": "Nussdorf, houses by the Danube", "px": [2185, 1188], "lonlat": [16.3665, 48.2600], "ref": "old village core (Hackhofergasse), OSM node 1349205991 nearby" },
+    { "name": "Heiligenstadt, houses ('Heiligstatt')", "px": [2170, 1068], "lonlat": [16.35909, 48.25484], "ref": "OSM way 124243170 (Heiligenstaedter Kirche)" },
+    { "name": "Waehring, church", "px": [2040, 855], "lonlat": [16.34448, 48.22590], "ref": "OSM way 27116451 (St. Gertrud)" },
+    { "name": "Hernals, church", "px": [1935, 695], "lonlat": [16.33185, 48.21707], "ref": "OSM way 25429496 (Kalvarienbergkirche)" },
+    { "name": "Dornbach, church", "px": [2350, 595], "lonlat": [16.29849, 48.22898], "ref": "OSM way 139449263" },
+    { "name": "Ottakring, church", "px": [2410, 415], "lonlat": [16.30874, 48.21347], "ref": "OSM way 27231021 (Alt Ottakring)" }
+  ]
+}
