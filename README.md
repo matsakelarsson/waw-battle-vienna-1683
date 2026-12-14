@@ -98,4 +98,4 @@ battle sites work. Commands: `npm install`, `npm test`, `npm run build`,
 (see research/README.md). Edit those, not `battle.yaml`.
 `node research/check.mjs` checks the placements.
 
-GPL-3.0 (LICENSE).
+GPL-3.0 (LICENSE), with the attribution terms in NOTICE.md.
